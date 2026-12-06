@@ -192,5 +192,5 @@ def profile():
    return render_template("profile.html",nm=nm,email=email,contact=contact,password=password)
 
 if __name__ == '__main__':
-   app.secret_key = ".."
+   app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(32)
    app.run()
